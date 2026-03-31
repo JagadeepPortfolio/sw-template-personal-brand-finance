@@ -1,10 +1,10 @@
 'use client';
 import { useRef, useEffect } from 'react';
 import FlipCard from './FlipCard';
+import ScrollSlideImage from './ScrollSlideImage';
 
 export default function HeroSection() {
   const headlineRef = useRef(null);
-  const mobileCardRef = useRef(null);
 
   useEffect(() => {
     const el = headlineRef.current;
@@ -43,22 +43,6 @@ export default function HeroSection() {
         { opacity: 0, y: 20 },
         { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 2.5, ease: 'power3.out' }
       );
-
-      // Mobile card — slide out to the right on scroll
-      const mobileCard = mobileCardRef.current;
-      if (mobileCard && window.innerWidth < 768) {
-        gsap.to(mobileCard, {
-          x: 120,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: mobileCard,
-            start: 'top 30%',
-            end: 'bottom top',
-            scrub: 0.4,
-          },
-        });
-      }
 
       cleanup = () => ScrollTrigger.getAll().forEach((t) => t.kill());
     };
@@ -113,13 +97,11 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Mobile card — visible on mobile, slides right on scroll */}
-          <div ref={mobileCardRef} className="md:hidden hero-fade opacity-0 self-center">
-            <FlipCard
-              imageSrc="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600&q=80"
-              imageAlt="Vikram Rao — Certified Financial Planner"
-              noLoadAnim
-              className="w-[220px] h-[300px]"
+          {/* Mobile card — scroll slide in/out */}
+          <div className="md:hidden hero-fade opacity-0 self-center w-[220px]">
+            <ScrollSlideImage
+              src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600&q=80"
+              alt="Vikram Rao — Certified Financial Planner"
             />
           </div>
 
