@@ -3,6 +3,7 @@ import HeroSection from '@/components/HeroSection';
 import StatsCounter from '@/components/StatsCounter';
 import FlipCard from '@/components/FlipCard';
 import FinalCTA from '@/components/FinalCTA';
+import ScrollSlideImage from '@/components/ScrollSlideImage';
 
 const services = [
   {
@@ -128,16 +129,11 @@ export default function Home() {
       <section className="bg-bg-alt">
         <div className="container-vr section-vr">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="rv">
-              <div className="relative aspect-[4/5] rounded-[16px] overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80"
-                  alt="Vikram Rao in office"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </div>
+            <ScrollSlideImage
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80"
+              alt="Vikram Rao in office"
+              className="rv"
+            />
             <div className="rv" style={{ transitionDelay: '100ms' }}>
               <p className="sec-label">About Vikram</p>
               <h2 className="mb-5">I didn&apos;t start in finance. I started with a question.</h2>

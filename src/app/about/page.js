@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import FlipCard from '@/components/FlipCard';
+import ScrollSlideImage from '@/components/ScrollSlideImage';
 
 export const metadata = {
   title: 'About',
@@ -41,13 +42,20 @@ export default function AboutPage() {
       <section className="bg-bg-alt">
         <div className="container-vr section-vr">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-            <div className="sticky top-[80px]">
+            {/* Desktop — sticky flip card */}
+            <div className="hidden md:block sticky top-[80px]">
               <FlipCard
                 imageSrc="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&q=80"
                 imageAlt="Vikram Rao"
                 className="aspect-[3/4] w-full"
               />
             </div>
+            {/* Mobile — scroll slide in/out */}
+            <ScrollSlideImage
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&q=80"
+              alt="Vikram Rao"
+              className="md:hidden"
+            />
 
             <div>
               <div className="rv">
