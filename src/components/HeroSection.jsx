@@ -1,9 +1,10 @@
 'use client';
 import { useRef, useEffect } from 'react';
-import HeroCard from './HeroCard';
+import FlipCard from './FlipCard';
 
 export default function HeroSection() {
   const headlineRef = useRef(null);
+  const mobileCardRef = useRef(null);
 
   useEffect(() => {
     const el = headlineRef.current;
@@ -13,7 +14,9 @@ export default function HeroSection() {
 
     const init = async () => {
       const { gsap } = await import('gsap');
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
       const SplitType = (await import('split-type')).default;
+      gsap.registerPlugin(ScrollTrigger);
 
       // SplitType character stagger on hero headline
       const lines = el.querySelectorAll('.hero-line');
@@ -41,7 +44,23 @@ export default function HeroSection() {
         { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 2.5, ease: 'power3.out' }
       );
 
-      cleanup = () => {};
+      // Mobile card — slide out to the right on scroll
+      const mobileCard = mobileCardRef.current;
+      if (mobileCard && window.innerWidth < 768) {
+        gsap.to(mobileCard, {
+          x: 120,
+          opacity: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: mobileCard,
+            start: 'top 30%',
+            end: 'bottom top',
+            scrub: 0.4,
+          },
+        });
+      }
+
+      cleanup = () => ScrollTrigger.getAll().forEach((t) => t.kill());
     };
 
     init();
@@ -51,7 +70,7 @@ export default function HeroSection() {
   return (
     <section className="min-h-screen flex items-center">
       <div className="container-vr w-full">
-        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16 py-16 md:py-0">
+        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16 py-16 md:py-0">
           {/* Text */}
           <div className="flex-1">
             <p className="hero-fade sec-label mb-6 opacity-0">
@@ -94,9 +113,23 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* 3D Card — nikolaradeski.com inspired */}
+          {/* Mobile card — visible on mobile, slides right on scroll */}
+          <div ref={mobileCardRef} className="md:hidden hero-fade opacity-0 self-center">
+            <FlipCard
+              imageSrc="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600&q=80"
+              imageAlt="Vikram Rao — Certified Financial Planner"
+              noLoadAnim
+              className="w-[220px] h-[300px]"
+            />
+          </div>
+
+          {/* Desktop card — 3D flip */}
           <div className="hidden md:flex items-center justify-center" style={{ perspective: '1400px' }}>
-            <HeroCard />
+            <FlipCard
+              imageSrc="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600&q=80"
+              imageAlt="Vikram Rao — Certified Financial Planner"
+              className="w-[270px] h-[380px]"
+            />
           </div>
         </div>
       </div>
